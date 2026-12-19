@@ -1,0 +1,16 @@
+{
+  "manifestVersion": "agronavis.dataset-manifest.v1",
+  "datasetVersion": "v1",
+  "schemaVersion": "1.0.0",
+  "checksumAlgorithm": "sha256",
+  "generatedAt": "2026-12-19T06:31:06.463Z",
+  "totalRecordCount": 3,
+  "files": [
+    {
+      "fileName": "records.jsonl",
+      "fileSizeBytes": 341,
+      "recordCount": 3,
+      "checksum": "93a40d764af11825c766c9d50a39e511e31ba315cb1e6a705389fb87aa45ddbb"
+    }
+  ]
+}

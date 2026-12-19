@@ -1,0 +1,494 @@
+{
+  "vectorVersion": "v1",
+  "generatedBy": "scripts/generate-crypto-vectors.ts",
+  "dataClassification": "synthetic-only",
+  "hashesIndependentlyValidatedBy": [
+    "Node.js crypto.createHash(\"sha256\")",
+    "OpenSSL sha256sum (manual verification command in docs)",
+    "Python hashlib.sha256 (tools/python/field_record_hash.py check-vectors)"
+  ],
+  "vectors": [
+    {
+      "id": "dataset-1",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "agronavis-synthetic-v1\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "8109f8c518100fc8599b16d5184236d83e30d0992c54e45bbab8dca0d982fbd3",
+        "bytes": 23
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": true,
+      "note": "Fixed input and expected SHA-256"
+    },
+    {
+      "id": "dataset-2",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "agronavis-synthetic-v2\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "ddbb6cf93f28fd372c240273ee7694edc7cf01313c86a05cdebf7ae22ff1206f",
+        "bytes": 23
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": false,
+      "note": "Modified input must change digest"
+    },
+    {
+      "id": "dataset-3",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "{\"b\":2,\"a\":1}\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "21e15bd7f77a30fef3f21276e3d98cb363575f826663a994911cb1bc95674f01",
+        "bytes": 14
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": true,
+      "note": "Reordered JSON object keys"
+    },
+    {
+      "id": "dataset-4",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "{\"a\": 1, \"b\": 2}\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "fdcde7d03783fce2e97b7a775ef45379b3ecab4cab4ddb1156e65057b811f44c",
+        "bytes": 17
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": false,
+      "note": "Whitespace differences change byte digest"
+    },
+    {
+      "id": "dataset-5",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "🌾 कृषि नavigates\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "5439526e770aa3bcdfc276726dfebb1325de9b6137be0112311083c328af2892",
+        "bytes": 30
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": true,
+      "note": "Unicode text"
+    },
+    {
+      "id": "dataset-6",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "কৃষি ক্ষেত্রের তথ্য\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "93b62681cc694f5d152c23bbacc5e848ab68bc21e4550eb8471e826d57fe0043",
+        "bytes": 54
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": true,
+      "note": "Bengali text"
+    },
+    {
+      "id": "dataset-7",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "{\"value\":12.340}\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "9e299d6a829e0ed33cc1701855116c309b52e64195da6062ccf0334decbcd4b8",
+        "bytes": 17
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": true,
+      "note": "Decimal value as exact bytes"
+    },
+    {
+      "id": "dataset-8",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "{\"value\":null}\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "2e5bb0a6612ff9082a69f530010db34d0b9c459b345be114936568de2fdcfaee",
+        "bytes": 15
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": true,
+      "note": "Explicit null property"
+    },
+    {
+      "id": "dataset-9",
+      "category": "dataset-file-checksum",
+      "input": {
+        "text": "{\"other\":1}\n"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "8a6c78828d0057157ed68ebd561b7ad1a2b881f252ba89af7935ba925378e804",
+        "bytes": 12
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": false,
+      "note": "Null versus missing property"
+    },
+    {
+      "id": "field-record-10",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.5,
+              "unit": "pH"
+            }
+          ],
+          "photos": [],
+          "capturedAt": "2026-12-19T10:01:00.000Z",
+          "location": {
+            "latitude": 22.5726,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnop"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "b0849c871e1dd64da64e99f5a443fa263f3ed3ca9a214ebaadb41263b9fe6a18",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": true,
+      "note": "Fixed field record input"
+    },
+    {
+      "id": "field-record-11",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.5,
+              "unit": "pH"
+            }
+          ],
+          "photos": [],
+          "capturedAt": "2026-12-19T10:05:00.000Z",
+          "location": {
+            "latitude": 22.5726,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnop"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "f5b3592f2fe30638bc5aa6856c338c5da5704772f630a323a1c77c9d6298c2f7",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": false,
+      "note": "Modified timestamp must change hash"
+    },
+    {
+      "id": "field-record-12",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.5,
+              "unit": "pH"
+            }
+          ],
+          "photos": [],
+          "capturedAt": "2026-12-19T10:01:00.000Z",
+          "location": {
+            "latitude": 22.5727,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnop"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "f7ab91fff561617a3fe776676e1a4e5e5248af0db0552de5dfcaeb0364e42e46",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": false,
+      "note": "Modified coordinate must change hash"
+    },
+    {
+      "id": "field-record-13",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.5,
+              "unit": "pH"
+            }
+          ],
+          "photos": [
+            {
+              "localPhotoId": "p1",
+              "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "capturedAt": "2026-12-19T10:01:00.000Z",
+          "location": {
+            "latitude": 22.5726,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnop"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "26159e13b1b749367238b5fb4f241546bdfbec8d40bae3916f78525bafdbaf87",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": true,
+      "note": "Synthetic photo checksum"
+    },
+    {
+      "id": "field-record-14",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.5,
+              "unit": "pH"
+            }
+          ],
+          "photos": [
+            {
+              "localPhotoId": "p1",
+              "checksum": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            }
+          ],
+          "capturedAt": "2026-12-19T10:01:00.000Z",
+          "location": {
+            "latitude": 22.5726,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnop"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "4a489053412284177fb2aa6cf5539262a8991c920f46e2851ac9d5a9772fc771",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": false,
+      "note": "Modified photo checksum must change hash"
+    },
+    {
+      "id": "field-record-15",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.5,
+              "unit": "pH"
+            }
+          ],
+          "photos": [],
+          "capturedAt": "2026-12-19T10:01:00.000Z",
+          "location": {
+            "latitude": 22.5726,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnoq"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "f47f9bca2216c4a80c22378a054560c93490fdaa445c736da175c9488903672d",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": false,
+      "note": "Modified salt must change hash"
+    },
+    {
+      "id": "field-record-16",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.5,
+              "unit": "pH"
+            }
+          ],
+          "photos": [],
+          "capturedAt": "2026-12-19T10:01:00.000Z",
+          "location": {
+            "latitude": 22.5726,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnop",
+        "expectedDigestOverride": "invalid"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "b0849c871e1dd64da64e99f5a443fa263f3ed3ca9a214ebaadb41263b9fe6a18",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": false,
+      "note": "Invalid digest must fail verification"
+    },
+    {
+      "id": "field-record-17",
+      "category": "field-record-salted-sha256",
+      "input": {
+        "payload": {
+          "clientRecordId": "vector-1",
+          "fieldId": "TEST-FIELD-001",
+          "consent": {
+            "obtained": true,
+            "capturedAt": "2026-12-19T10:00:00.000Z",
+            "method": "verbal_in_person"
+          },
+          "readings": [
+            {
+              "readingType": "soil_ph",
+              "value": 6.6,
+              "unit": "pH"
+            }
+          ],
+          "photos": [],
+          "capturedAt": "2026-12-19T10:01:00.000Z",
+          "location": {
+            "latitude": 22.5726,
+            "longitude": 88.3639,
+            "accuracyMeters": 5,
+            "capturedAt": "2026-12-19T10:00:30.000Z"
+          }
+        },
+        "salt": "abcdefghijklmnopabcdefghijklmnop",
+        "expectedDigestOverride": "8ae730d7d868da2eb2f9c1d5bcdbfebc10b3c4d96c085861e66b1e804fd0a044"
+      },
+      "expected": {
+        "algorithm": "SHA-256",
+        "digest": "e74830d2087d19272bd9496460db273070bbad32e9a741243a7a458c5fdc5017",
+        "canonicalFormat": "agronavis.canonical-json.v1",
+        "integrityVersion": "agronavis.field-record.salted-sha256.v1"
+      },
+      "algorithmVersion": "agronavis.field-record.salted-sha256.v1",
+      "shouldPass": false,
+      "note": "Dataset checksum mismatch must fail verification"
+    },
+    {
+      "id": "dataset-mismatch-14",
+      "category": "dataset-verification",
+      "input": {
+        "datasetVersion": "v1",
+        "expectedChecksum": "8109f8c518100fc8599b16d5184236d83e30d0992c54e45bbab8dca0d982fbd3",
+        "actualChecksum": "ddbb6cf93f28fd372c240273ee7694edc7cf01313c86a05cdebf7ae22ff1206f"
+      },
+      "expected": {
+        "shouldPass": false
+      },
+      "algorithmVersion": "agronavis.dataset-checksum.sha256.v1",
+      "shouldPass": false,
+      "note": "Dataset checksum mismatch is detected by the verifier"
+    }
+  ]
+}
