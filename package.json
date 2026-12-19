@@ -33,6 +33,9 @@
     "test": "jest --runInBand --passWithNoTests",
     "test:watch": "jest --watch",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "dataset:verify": "tsx src/jobs/dataset-verify.cli.ts",
+    "dataset:manifest": "tsx src/jobs/dataset-manifest.cli.ts",
+    "vectors:generate": "tsx scripts/generate-crypto-vectors.ts",
     "verify": "npm run typecheck && npm run lint && npm run test"
   },
   "dependencies": {
